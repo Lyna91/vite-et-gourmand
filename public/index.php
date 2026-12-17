@@ -32,6 +32,10 @@ require __DIR__ . '/../src/AvisManager.php';
 
 require __DIR__ . '/../src/StatistiqueManager.php';
 
+require __DIR__ . '/../src/TentativeConnexionManager.php';
+
+
+
 
 
 
@@ -183,7 +187,7 @@ if ($chemin === '/') {
     $controller->changerActifEmploye();
 } elseif ($chemin === '/admin/statistiques') {
     $controller = new AdminController();
-    $controller->statistiques(); 
+    $controller->statistiques();
 } elseif ($chemin === '/admin/statistiques/synchroniser') {
     $controller = new AdminController();
     $controller->synchroniserStatistiques();

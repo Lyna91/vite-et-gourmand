@@ -150,6 +150,13 @@ CREATE TABLE avis (
     CHECK (note BETWEEN 1 AND 5)
 );
 
+CREATE TABLE tentative_connexion (
+    id_tentative INT AUTO_INCREMENT PRIMARY KEY,
+    mail VARCHAR(255) NOT NULL,
+    date_tentative DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX (mail, date_tentative)
+);
+
 # Insertion des données
 
 INSERT INTO role (libelle) VALUES
