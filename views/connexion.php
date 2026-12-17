@@ -22,11 +22,11 @@
      <input type="hidden" name="csrf" value="<?= $csrf ?>">
      <div class="mb-3">
          <label for="mail" class="form-label">Email</label>
-         <input type="email" id="mail" name="mail" class="form-control" required>
+         <input type="email" id="mail" name="mail" class="form-control" maxlength="255" required>
      </div>
      <div class="mb-3">
          <label for="motDePasse" class="form-label">Mot de passe</label>
-         <input type="password" id="motDePasse" name="motDePasse" class="form-control" required>
+         <input type="password" id="motDePasse" name="motDePasse" class="form-control" maxlength="255" required>
      </div>
      <button type="submit" class="btn btn-primary">Se connecter</button>
      <p class="mt-3"><a href="/mot-de-passe-oublie">Mot de passe oublié ?</a></p>
