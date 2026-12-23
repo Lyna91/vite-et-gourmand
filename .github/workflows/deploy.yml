@@ -11,15 +11,21 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Préparer la connexion SSH
-        run: |
+       - name: Préparer la connexion SSH
+         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
-          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-
-      - name: Mettre à jour le site sur le serveur
-        run: |
+          ssh-keyscan -t ed25519 ${{ secrets.SSH_HOST }} > ~/.ssh/known_hosts 2>/dev/null
+          EMPREINTE=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
+          echo "Empreinte reçue : $EMPREINTE"
+          if [ "$EMPREINTE" != "SHA256:VBgli0kkgVrTnnHmUkRJ3m6XLmcq8h+6zdqHldoWz+Q" ]; then
+            echo "Empreinte du serveur inattendue : déploiement arrêté."
+            exit 1
+          fi
+          echo "Taille de la clé privée : $(wc -c < ~/.ssh/id_deploy) octets"
+      -  name: Mettre à jour le site sur le serveur
+         run: |
           ssh -i ~/.ssh/id_deploy ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
             set -e
             cd /home/ubuntu/vite-et-gourmand
