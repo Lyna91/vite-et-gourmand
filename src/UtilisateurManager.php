@@ -164,4 +164,5 @@ class UtilisateurManager
         ]);
         return $requete->rowCount() > 0;
     }
+
 }

@@ -95,23 +95,35 @@ class UtilisateurController extends Controller
             if ($motDePasse === '') {
                 $erreurs[] = 'Mot de passe invalide';
             }
+
+            if (strlen($mail) > 255 || strlen($motDePasse) > 255) {
+                $erreurs[] = 'Mail ou mot de passe trop long.';
+            }
             if (empty($erreurs)) {
                 try {
-                    // 1. le manager, qui parle à la base
-                    $utilisateurManager = new UtilisateurManager(getPdo());
-                    $utilisateur = $utilisateurManager->trouverParMail($mail);
+                    $pdo = getPdo();
+                    $utilisateurManager = new UtilisateurManager($pdo);
+                    $tentativeManager = new TentativeConnexionManager($pdo);
 
-                    if ($utilisateur === null || !password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
-                        $erreurs[] = 'Mail ou mot de passe invalide.';
-                    } elseif ((int) $utilisateur['actif'] !== 1) {
-                        $erreurs[] = 'Ce compte est désactivé';
+                    if ($tentativeManager->compterEchecsRecents($mail) >= TentativeConnexionManager::MAX_ECHECS) {
+                        $erreurs[] = 'Trop de tentatives de connexion. Réessayez dans 15 minutes.';
                     } else {
-                        session_regenerate_id(true);
-                        $_SESSION['id_utilisateur'] = $utilisateur['id_utilisateur'];
-                        $_SESSION['prenom'] = $utilisateur['prenom'];
-                        $_SESSION['id_role'] = $utilisateur['id_role'];
-                        header('Location: /');
-                        exit;
+                        $utilisateur = $utilisateurManager->trouverParMail($mail);
+
+                        if ($utilisateur === null || !password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
+                            $tentativeManager->enregistrerEchec($mail);
+                            $erreurs[] = 'Mail ou mot de passe invalide.';
+                        } elseif ((int) $utilisateur['actif'] !== 1) {
+                            $erreurs[] = 'Ce compte est désactivé';
+                        } else {
+                            $tentativeManager->effacerEchecs($mail);
+                            session_regenerate_id(true);
+                            $_SESSION['id_utilisateur'] = $utilisateur['id_utilisateur'];
+                            $_SESSION['prenom'] = $utilisateur['prenom'];
+                            $_SESSION['id_role'] = $utilisateur['id_role'];
+                            header('Location: /');
+                            exit;
+                        }
                     }
                 } catch (PDOException $e) {
                     error_log($e->getMessage());
