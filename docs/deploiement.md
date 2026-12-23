@@ -139,7 +139,7 @@ docker compose exec mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_D
 
 Le mot de passe n'est jamais tapé dans la commande parce que `$MYSQL_ROOT_PASSWORD` est lu dans le conteneur, qui le reçoit du fichier `.env`
 
-Avec `utf8mb4`, les accents s'afficheront correctement. On attend un résultat de 14 tables.
+Avec `utf8mb4`, les accents s'afficheront correctement. On attend un résultat de 15 tables.
 
 ### e. Vérifier
 
@@ -157,33 +157,80 @@ On vérifie que les erreurs PHP sont masquées.
 
 ## 5. Mettre le site à jour
 
-La mise à jour du site se fait en 2 temps.
+### a. Le déploiement automatique (GitHub Actions)
 
-En local sur le PC, la fusion des réalisations dans `main` sur GitHub (feature → `dev` → `main`, avec des pull requests)
+Depuis le 23 décembre 2026, la mise à jour du site est automatique. Je fusionne toujours mon travail avec des pull requests (feature → `dev` → `main`), et à chaque fusion dans `main`, GitHub Actions se connecte au serveur et lance lui-même les commandes de mise à jour.
 
-Mise à jour sur le serveur avec les commandes :
+Le déploiement est décrit dans le fichier `.github/workflows/deploy.yml` :
+
+- il se lance à chaque `push` sur `main`, ou à la main avec le bouton « Run workflow » de l'onglet Actions (`workflow_dispatch`) ;
+- `concurrency` empêche deux déploiements de modifier le serveur en même temps.
+
+**Étape 1 : préparer la connexion SSH.** La clé de déploiement est écrite dans un fichier à partir des secrets GitHub, avec `chmod 600` (SSH refuse une clé privée lisible par d'autres). Puis `ssh-keyscan` récupère la clé publique du serveur, et le workflow compare son empreinte avec celle que j'ai vérifiée moi-même (`SHA256:VBgli0kkgVrTnnHmUkRJ3m6XLmcq8h+6zdqHldoWz+Q`). Si elles sont différentes, le déploiement s'arrête : GitHub ne se connecte qu'à mon vrai serveur, jamais à un autre.
+
+**Étape 2 : mettre le site à jour.** GitHub se connecte au serveur et lance :
+
+```bash
+set -e
+cd /home/ubuntu/vite-et-gourmand
+git pull origin main
+docker compose up -d --build
+docker compose exec -T php composer install --no-dev --optimize-autoloader
+docker compose restart nginx
+```
+
+`set -e` arrête le script à la première erreur : le déploiement apparaît alors en échec au lieu de continuer comme si de rien n'était. `-T` est nécessaire pour `docker compose exec` quand personne n'est devant un terminal.
+
+### b. La clé de déploiement
+
+GitHub utilise une clé SSH réservée au déploiement, différente de ma clé personnelle. Je l'ai créée sur mon PC, sans phrase secrète (GitHub ne pourrait pas la taper), puis autorisée sur le serveur :
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/deploy_vite_gourmand -N "" -C "github-actions-deploy"
+ssh-copy-id -i ~/.ssh/deploy_vite_gourmand.pub ubuntu@vite-et-gourmand.lynamaker.fr
+```
+
+Si cette clé fuyait un jour, il suffirait de la retirer du fichier `~/.ssh/authorized_keys` du serveur, sans toucher à mon propre accès.
+
+### c. Les secrets GitHub
+
+Les informations sensibles sont rangées dans les secrets du dépôt (Settings → Secrets and variables → Actions) :
+
+| Secret            | Contenu                      |
+| ----------------- | ---------------------------- |
+| `SSH_HOST`        | l'adresse du serveur         |
+| `SSH_USER`        | l'utilisateur du serveur     |
+| `SSH_PRIVATE_KEY` | la clé privée de déploiement |
+
+Un secret est chiffré : GitHub ne l'affiche plus jamais après l'enregistrement, et le remplace par `***` dans les journaux du déploiement.
+
+### d. Suivre un déploiement
+
+Dans l'onglet **Actions** du dépôt : une coche verte signifie que le serveur est à jour, une croix rouge qu'une étape a échoué (le détail est dans le journal de l'étape). GitHub envoie aussi un mail en cas d'échec.
+
+### e. Mise à jour manuelle (en secours)
+
+Si GitHub Actions était indisponible, je peux toujours mettre le site à jour à la main sur le serveur :
 
 ```bash
 cd ~/vite-et-gourmand
 git pull
 docker compose up -d --build
-```
-
-Si `composer.json` a changé (nouvelle bibliothèque), il faut relancer l'installation des dépendances :
-
-```bash
 docker compose exec php composer install --no-dev --optimize-autoloader
-```
-
-Si le site affiche une **erreur 502** après la recréation du conteneur PHP, Nginx essaie probablement encore de joindre l'ancien conteneur. Il suffit de le redémarrer :
-
-```bash
 docker compose restart nginx
 ```
 
-**Attention** : ne jamais lancer `docker compose down -v` : le `-v` supprime les volumes, donc toutes les données de la base (commandes, comptes clients…)
+Le redémarrage de Nginx évite l'**erreur 502** : après la recréation du conteneur PHP, Nginx essaie parfois encore de joindre l'ancien.
 
-`git pull` ne touche pas au `.env` du serveur, puisqu’il n’est pas dans Git.
+**Attention** : ne jamais lancer `docker compose down -v` : le `-v` supprime les volumes, donc toutes les données de la base (commandes, comptes clients…).
+
+`git pull` ne touche pas au `.env` du serveur, puisqu'il n'est pas dans Git.
+
+### f. Modifier la structure de la base
+
+`creation.sql` n'est lu qu'à la première installation. Quand j'ajoute une table plus tard, la base du serveur ne la crée pas toute seule, et je ne peux pas relancer le script sans effacer les vraies données. Je lance donc seulement la nouvelle commande `CREATE TABLE` dans la console MySQL du serveur, **avant** de fusionner le code dans `main`. Sinon, le code en ligne chercherait une table qui n'existe pas encore.
+
+Exemple le 23 décembre 2026, avec la table `tentative_connexion` (limitation des tentatives de connexion), créée sur le serveur avant le déploiement. J'ajoute aussi la table à `creation.sql`, pour que l'installation complète reste à jour.
 
 ## 6. Nom de domaine et HTTPS
 
@@ -237,7 +284,16 @@ ssh -i ~/.ssh/id_ed25519_vps -L 8026:127.0.0.1:8025 ubuntu@152.228.135.220
 
 Tant que ce terminal reste ouvert, Mailpit est consultable sur http://localhost:8026.
 
-## 8. Améliorations prévues
+## 8. Problèmes rencontrés pendant la mise en place du déploiement automatique
+
+- **« No jobs were run » sur toutes les branches** : le fichier `deploy.yml` avait été commité vide. Quand GitHub ne peut pas lire un workflow, il signale une erreur à chaque push, même sur les branches qu'il ne surveille pas.
+- **« Invalid workflow file … line 11 »** : une erreur d'indentation. J'ai remplacé tout le contenu et vérifié que VS Code utilisait bien des espaces et pas des tabulations.
+- **« Host key verification failed » (code 255)** : GitHub ne reconnaissait pas le serveur. Le code 255 est celui de SSH quand la connexion échoue. J'ai remplacé le copier-coller de la clé du serveur par `ssh-keyscan` avec une comparaison de l'empreinte, plus fiable et tout aussi sûr.
+- **La clé privée incomplète** : j'avais oublié les lignes `-----BEGIN…` et `-----END…` en la copiant dans le secret. SSH ne reconnaît pas une clé sans elles.
+
+## 9. Améliorations prévues
 
 - **Un vrai serveur d'envoi de mails (SMTP)** : remplacer Mailpit par un service d'envoi réel ; le code est prêt, il suffit de changer les variables `SMTP_` du `.env`.
 - **Des sauvegardes de la base de données** : la sauvegarde OVH copie tout le serveur, mais un export régulier de la base avec `mysqldump` permet de restaurer seulement les données.
+- **Les mises à jour du système** : le serveur signale des mises à jour de sécurité et un redémarrage nécessaire. Il faut les appliquer régulièrement (`sudo apt update && sudo apt upgrade`, puis `sudo reboot`), en vérifiant ensuite que les conteneurs redémarrent.
+- **Restreindre la clé de déploiement** : dans `authorized_keys`, on peut limiter ce que la clé a le droit de faire, pour qu'elle ne serve qu'au déploiement.
