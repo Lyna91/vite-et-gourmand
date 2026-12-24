@@ -23,3 +23,7 @@
      header a, footer a {
       color: var(--jaune);
   }
+
+  iframe {
+    border: 1px solid black;
+  }

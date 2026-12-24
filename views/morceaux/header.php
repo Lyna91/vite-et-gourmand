@@ -7,6 +7,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="description" content="Vite & Gourmand, traiteur à Bordeaux : menus pour vos événements, commande en ligne et livraison.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +19,7 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg" data-bs-theme="dark">
+        <nav class="navbar navbar-expand-lg" data-bs-theme="dark" aria-label="Navigation principale">
             <div class="container-fluid">
                 <a class="navbar-brand" href="/">Vite &amp; Gourmand</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Ouvrir le menu">
