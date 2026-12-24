@@ -4,6 +4,7 @@
        --noir: #0A0908;
        --bleu-gris: #22333B;
        --jaune: #E0BF53;
+       --bordeaux-60: rgba(74, 8, 24, 0.6);
    }
 
    body {
@@ -33,7 +34,7 @@
                       url("/images/accueil.webp");
     background-size: cover;
     background-position: center;
-    color: #0A0908;
+    color: var(--noir);
 }
 
 .bandeau-accueil .lead {
@@ -41,11 +42,24 @@
 }
 
 .btn-vite {
-    background-color: #4A0818;
-    color: #EAE0D5;
+    background-color: var(--bordeaux);
+    color: var(--beige);
 }
 
 .btn-vite:hover {
-    background-color: #22333B;
-    color: #EAE0D5;
+    background-color: var(--bleu-gris);
+    color: var(--beige);
+}
+
+.bandeau-titre {
+    background-color: var(--bordeaux-60);
+    color: var(--noir);
+    padding: 1.5rem 1rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-label {
+    font-size: 1.15rem;
+    font-weight: 700;
 }

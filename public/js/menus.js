@@ -24,12 +24,12 @@ function afficherMenus(menus) {
         zone.innerHTML += ` 
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <article class="card h-100">
-                    <div class="card-body">
+                    <div class="card-body d-flex flex-column">
                         <h2 class="card-title h5">${echapper(menu.titre)}</h2>
                         <p class="card-text">${echapper(menu.description)}</p>
                         <p>À partir de ${menu.minimum} personnes</p>
                         <p><strong>${prix} € / personne</strong></p>
-                        <a href="/menu?id=${menu.id}" class="btn btn-vite">Voir le détail<span class="visually-hidden"> du menu ${echapper(menu.titre)}</span></a>
+                        <a href="/menu?id=${menu.id}" class="btn btn-vite mt-auto align-self-start">Voir le détail<span class="visually-hidden"> du menu ${echapper(menu.titre)}</span></a>
                     </div>
                 </article>
             </div>

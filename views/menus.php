@@ -6,8 +6,9 @@
     ?>
 
    <?php require __DIR__ . '/morceaux/header.php'; ?>
-
-   <h1>Nos menus</h1>
+   <div class="bandeau-titre rounded">
+       <h1 class="mb-0">Nos menus</h1>
+   </div>
    <?php if ($erreur): ?>
        <div class="alert alert-danger" role="alert"><?= htmlspecialchars($erreur) ?></div>
    <?php endif; ?>
@@ -47,12 +48,12 @@
        <?php foreach ($menus as $menu): ?>
            <div class="col-12 col-md-6 col-lg-4 mb-4">
                <article class="card h-100">
-                   <div class="card-body">
+                   <div class="card-body" d-flex flex-column>
                        <h2 class="card-title h5"><?= htmlspecialchars($menu->getTitre()) ?></h2>
                        <p class="card-text"><?= htmlspecialchars($menu->getDescription()) ?></p>
                        <p>À partir de <?= $menu->getNbrePersonneMini() ?> personnes</p>
                        <p><strong><?= number_format($menu->getPrixParPersonne(), 2, ',', ' ') ?> € / personne</strong></p>
-                       <a href="/menu?id=<?= $menu->getId() ?>" class="btn btn-vite">Voir le détail<span class="visually-hidden"> du menu <?= htmlspecialchars($menu->getTitre()) ?></a>
+                       <a href="/menu?id=<?= $menu->getId() ?>" class="btn btn-vite mt-auto align-self-start">Voir le détail<span class="visually-hidden"> du menu <?= htmlspecialchars($menu->getTitre()) ?></a>
                    </div>
                </article>
            </div>
