@@ -9,9 +9,9 @@
 
    <h1>Nos menus</h1>
    <?php if ($erreur): ?>
-       <div class="alert alert-danger"><?= htmlspecialchars($erreur) ?></div>
+       <div class="alert alert-danger" role="alert"><?= htmlspecialchars($erreur) ?></div>
    <?php endif; ?>
-   <form class="row g-3 mb-4">
+   <form class="row g-3 mb-4" aria-label="Filtrer les menus">
        <div class="col-12 col-md-4">
            <label for="prix-min" class="form-label">Prix minimum par personne (€)</label>
            <input type="number" id="prix-min" class="form-control" min="0" step="1">
@@ -43,18 +43,18 @@
            </select>
        </div>
    </form>
-   <div class="row" id="liste-menus">
+   <div class="row" id="liste-menus" aria-live="polite">
        <?php foreach ($menus as $menu): ?>
            <div class="col-12 col-md-6 col-lg-4 mb-4">
-               <div class="card h-100">
+               <article class="card h-100">
                    <div class="card-body">
                        <h2 class="card-title h5"><?= htmlspecialchars($menu->getTitre()) ?></h2>
                        <p class="card-text"><?= htmlspecialchars($menu->getDescription()) ?></p>
                        <p>À partir de <?= $menu->getNbrePersonneMini() ?> personnes</p>
                        <p><strong><?= number_format($menu->getPrixParPersonne(), 2, ',', ' ') ?> € / personne</strong></p>
-                       <a href="/menu?id=<?= $menu->getId() ?>" class="btn btn-primary">Voir le détail</a>
+                       <a href="/menu?id=<?= $menu->getId() ?>" class="btn btn-vite">Voir le détail<span class="visually-hidden"> du menu <?= htmlspecialchars($menu->getTitre()) ?></a>
                    </div>
-               </div>
+               </article>
            </div>
        <?php endforeach; ?>
    </div>

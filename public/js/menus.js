@@ -23,15 +23,15 @@ function afficherMenus(menus) {
 
         zone.innerHTML += ` 
             <div class="col-12 col-md-6 col-lg-4 mb-4">
-                <div class="card h-100">
+                <article class="card h-100">
                     <div class="card-body">
-                        <h2 class="card-title h5"> ${echapper(menu.titre)}</h2>
+                        <h2 class="card-title h5">${echapper(menu.titre)}</h2>
                         <p class="card-text">${echapper(menu.description)}</p>
                         <p>À partir de ${menu.minimum} personnes</p>
                         <p><strong>${prix} € / personne</strong></p>
-                        <a href="/menu?id=${menu.id}" class="btn btn-primary">Voir le détail</a>
+                        <a href="/menu?id=${menu.id}" class="btn btn-vite">Voir le détail<span class="visually-hidden"> du menu ${echapper(menu.titre)}</span></a>
                     </div>
-                </div>
+                </article>
             </div>
         `;
     }       // les backticks `` permettent d’écrire un texte sur plusieurs lignes, et d’y glisser des valeurs avec ${...}. Equivalent du <?= ... ?> des vues PHP
