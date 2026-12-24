@@ -27,3 +27,25 @@
   iframe {
     border: 1px solid black;
   }
+
+  .bandeau-accueil {
+    background-image: linear-gradient(rgba(234, 224, 213, 0.6), rgba(234, 224, 213, 0.6)),
+                      url("/images/accueil.webp");
+    background-size: cover;
+    background-position: center;
+    color: #0A0908;
+}
+
+.bandeau-accueil .lead {
+    font-weight: 700;
+}
+
+.btn-vite {
+    background-color: #4A0818;
+    color: #EAE0D5;
+}
+
+.btn-vite:hover {
+    background-color: #22333B;
+    color: #EAE0D5;
+}
