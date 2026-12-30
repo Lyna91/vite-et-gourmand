@@ -3,7 +3,9 @@
 /** @var array $commande */
 /** @var array $statuts */
 require __DIR__ . '/morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Suivi de la commande <?= htmlspecialchars($commande['numero_commande']) ?></h1>
+</div>
 <div class="table-responsive">
     <table class="table">
         <thead>

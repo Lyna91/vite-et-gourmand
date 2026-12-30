@@ -5,9 +5,11 @@
 /** @var array $plat */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Modifier un plat</h1>
+</div>
 <?php if ($erreur): ?>
-    <div class="alert alert-danger"><?= htmlspecialchars($erreur) ?></div>
+    <div class="alert alert-danger" role="alert"><?= htmlspecialchars($erreur) ?></div>
 <?php endif ?>
 <form method="post" action="/employe/plats/modifier?id=<?= $plat['id_plat'] ?>">
     <input type="hidden" name="csrf" value="<?= $csrf ?>">
@@ -28,7 +30,7 @@ require __DIR__ . '/../morceaux/header.php'; ?>
     </div>
 
 
-    <button type="submit" class="btn btn-primary">Modifier le plat</button>
+    <button type="submit" class="btn btn-vite">Modifier le plat</button>
     <a href="/employe/plats" class="btn btn-outline-secondary">Annuler</a>
 </form>
 

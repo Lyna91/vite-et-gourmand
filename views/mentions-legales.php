@@ -1,7 +1,7 @@
 <?php require __DIR__ . '/morceaux/header.php'; ?>
-
-<h1>Mentions légales Vite &amp; Gourmand</h1>
-
+<div class="bandeau-titre rounded">
+    <h1>Mentions légales Vite &amp; Gourmand</h1>
+</div>
 <p>Site réalisé dans le cadre d'un projet de formation (ECF Studi). Vite &amp; Gourmand est une entreprise fictive.</p>
 
 <h2>Éditeur du site</h2>

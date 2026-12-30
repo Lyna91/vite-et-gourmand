@@ -4,13 +4,14 @@
 /** @var array $erreurs */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Annuler une commande</h1>
-
-<div class="alert alert-danger">
+</div>
+<div class="alert alert-danger" role="alert">
     <p>Avant d’annuler, contactez le client par téléphone ou par mail.</p>
 </div>
 <?php if (!empty($erreurs)): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <ul class="mb-0">
             <?php foreach ($erreurs as $erreur): ?>
                 <li><?= htmlspecialchars($erreur) ?></li>

@@ -5,9 +5,11 @@
 /** @var string $token */
 /** @var string $csrf */
 require __DIR__ . '/morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Nouveau mot de passe</h1>
+</div>
 <?php if (!empty($erreurs)): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <ul class="mb-0">
             <?php foreach ($erreurs as $erreur): ?>
                 <li><?= htmlspecialchars($erreur) ?></li>
@@ -35,7 +37,7 @@ require __DIR__ . '/morceaux/header.php'; ?>
             <label for="confirmation" class="form-label">Confirmez votre mot de passe</label>
             <input type="password" id="confirmation" name="confirmation" class="form-control" required>
         </div>
-        <button type="submit" class="btn btn-primary">Enregister le nouveau mot de passe</button>
+        <button type="submit" class="btn btn-vite">Enregister le nouveau mot de passe</button>
     </form>
 <?php endif; ?>
 <?php require __DIR__ . '/morceaux/footer.php'; ?>

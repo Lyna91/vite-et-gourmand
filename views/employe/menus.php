@@ -8,34 +8,36 @@
 /** @var Menu[] $menus */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Gérer les menus</h1>
+</div>
 <a href="/employe" class="btn btn-outline-secondary mb-3">← Retour à l'espace employé</a>
 <?php if ($cree): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p>Menu créé ✓</p>
     </div>
 <?php endif ?>
 <?php if ($modifie): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p>Menu modifié ✓</p>
     </div>
 <?php endif ?>
 <?php if ($supprime): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p>Menu supprimé ✓</p>
     </div>
 <?php endif ?>
 <?php if ($dejaCommande): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <p>Menu déjà commandé, il ne peut pas être supprimé afin de conserver l'historique des commandes.</p>
     </div>
 <?php endif ?>
 <?php if ($erreur): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <p>Une erreur est survenue.</p>
     </div>
 <?php endif ?>
-<a href="/employe/menus/creer" class="btn btn-primary mb-3">Créer un menu</a><?php if (empty($menus)): ?>
+<a href="/employe/menus/creer" class="btn btn-vite mb-3">Créer un menu</a><?php if (empty($menus)): ?>
     <p>Aucun menu</p>
 <?php else: ?>
     <div class="table-responsive">

@@ -6,24 +6,26 @@
 /** @var array $employes */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Gérer les employés</h1>
+</div>
 <div class="mb-3">
     <a href="/employe" class="btn btn-outline-secondary">← Retour à l'espace employé</a>
-    <a href="/admin/employes/creer" class="btn btn-primary">Créer un compte employé</a>
+    <a href="/admin/employes/creer" class="btn btn-vite">Créer un compte employé</a>
     <a href="/admin/statistiques" class="btn btn-outline-secondary">Statistiques</a>
 </div>
 <?php if ($cree): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p>Compte employé créé ✓</p>
     </div>
 <?php endif ?>
 <?php if ($modifie): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p>Compte employé modifié ✓</p>
     </div>
 <?php endif ?>
 <?php if ($erreur): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <p>Une erreur est survenue</p>
     </div>
 <?php endif ?>

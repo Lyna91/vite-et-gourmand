@@ -4,12 +4,14 @@
 /** @var bool $erreur */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Avis en attente de validation</h1>
+</div>
 <?php if ($traite): ?>
-    <div class="alert alert-success">Avis traité ✓</div>
+    <div class="alert alert-success" role="status">Avis traité ✓</div>
 <?php endif; ?>
 <?php if ($erreur): ?>
-    <div class="alert alert-danger">Une erreur est survenue</div>
+    <div class="alert alert-danger" role="alert">Une erreur est survenue</div>
 <?php endif; ?>
 <?php if (empty($avis)): ?>
     <p>Aucun avis en attente</p>
