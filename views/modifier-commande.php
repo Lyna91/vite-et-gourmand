@@ -6,9 +6,10 @@
 /** @var string|float $distance */
 /** @var string $csrf */
 require __DIR__ . '/morceaux/header.php'; ?>
-
-<h1 class="text-center">Modifier la commande <?= htmlspecialchars($commande['numero_commande']) ?></h1>
 <a href="/mes-commandes">Retour aux commandes</a>
+<div class="bandeau-titre rounded">
+    <h1 class="text-center">Modifier la commande <?= htmlspecialchars($commande['numero_commande']) ?></h1>
+</div>
 <div>
     <h2>Rappel du menu</h2>
     <p><strong>Prix par personne : </strong><?= number_format($menu->getPrixParPersonne(), 2, ',', ' ') ?> € / personne</p>
@@ -19,7 +20,7 @@ require __DIR__ . '/morceaux/header.php'; ?>
     <form id="form-commande" method="post" action="/commande/modifier" data-prix="<?= $menu->getPrixParPersonne() ?>" data-mini="<?= $menu->getNbrePersonneMini() ?>">
         <input type="hidden" name="csrf" value="<?= $csrf ?>">
         <?php if (!empty($erreurs)): ?>
-            <div class="alert alert-danger">
+            <div class="alert alert-danger" role="alert">
                 <ul class="mb-0">
                     <?php foreach ($erreurs as $erreur): ?>
                         <li><?= htmlspecialchars($erreur) ?></li>
@@ -71,7 +72,7 @@ require __DIR__ . '/morceaux/header.php'; ?>
             <p>Livraison : <span id="prix-livraison"></span> €</p>
             <p><strong>Total : </strong><span id="prix-total"></span> €</p>
         </div>
-        <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+        <button type="submit" class="btn btn-vite">Enregistrer les modifications</button>
     </form>
 </div>
 

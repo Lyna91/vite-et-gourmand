@@ -2,7 +2,7 @@
 
 <footer class="py-4">
     <div class="container">
-        <div class="row align-items md-center">
+        <div class="row align-items-md-center">
             <div class="col-12 col-md-4 text-center text-md-start ">
                 <h2>Horaires</h2>
                 <ul class="list-unstyled">
@@ -19,14 +19,16 @@
                 </ul>
             </div>
             <div class="text-center col-12 col-md-4">
-                <iframe width="100%" height="200" src="https://www.openstreetmap.org/export/embed?bbox=-0.5741617083549501%2C44.848852312775136%2C-0.5718281865119935%2C44.850099752066164&amp;layer=mapnik" loading="lazy" title="Plan d'accès : 3 rue Notre-Dame, Bordeaux" style="border: 1px solid black"></iframe>
+                <iframe width="100%" height="200" src="https://www.openstreetmap.org/export/embed?bbox=-0.5741617083549501%2C44.848852312775136%2C-0.5718281865119935%2C44.850099752066164&amp;layer=mapnik" loading="lazy" title="Plan d'accès : 3 rue Notre-Dame, Bordeaux"></iframe>
                 <address>3 rue Notre-Dame, 33000 Bordeaux</address>
             </div>
             <div class="col-12 col-md-4 text-center text-md-end">
-                <ul class="list-unstyled mb-0">
-                    <li class="mb-2"><a href="/mentions-legales">Mentions légales</a></li>
-                    <li><a href="/cgv">Conditions générales de vente</a></li>
-                </ul>
+                <nav aria-label="Informations légales">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><a href="/mentions-legales">Mentions légales</a></li>
+                        <li><a href="/cgv">Conditions générales de vente</a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
     </div>

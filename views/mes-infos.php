@@ -4,9 +4,11 @@
 /** @var bool $succes */
 /** @var string $csrf */
 require __DIR__ . '/morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Mes informations</h1>
+</div>
 <?php if (!empty($erreurs)): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <ul class="mb-0">
             <?php foreach ($erreurs as $erreur): ?>
                 <li><?= htmlspecialchars($erreur) ?></li>
@@ -15,7 +17,7 @@ require __DIR__ . '/morceaux/header.php'; ?>
     </div>
 <?php endif; ?>
 <?php if ($succes): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p class="mb-0">Vos information on été mises à jour.</p>
     </div>
 <?php endif; ?>
@@ -49,7 +51,7 @@ require __DIR__ . '/morceaux/header.php'; ?>
         <label for="ville" class="form-label">Ville</label>
         <input type="text" id="ville" name="ville" class="form-control" value="<?= htmlspecialchars($_POST['ville'] ?? $utilisateur['ville']) ?>" required>
     </div>
-    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <button type="submit" class="btn btn-vite">Enregistrer</button>
 </form>
 
 <?php require __DIR__ . '/morceaux/footer.php'; ?>

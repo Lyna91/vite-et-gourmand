@@ -59,8 +59,14 @@ class PageController extends Controller
             if ($sujet === '') {
                 $erreurs[] = 'Le titre est obligatoire.';
             }
+            if (mb_strlen($sujet) > 100) {
+                $erreurs[] = 'Le titre ne doit pas dépasser 100 caractères.';
+            }
             if ($message === '') {
                 $erreurs[] = 'Le message est obligatoire.';
+            }
+            if (mb_strlen($message) > 2000) {
+                $erreurs[] = 'Le message ne doit pas dépasser 2000 caractères.';
             }
 
             if (empty($erreurs)) {
