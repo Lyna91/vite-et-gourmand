@@ -10,10 +10,12 @@
 /** @var array $commandesParMenu */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Les statistiques</h1>
+</div>
 <a href="/admin/employes" class="btn btn-outline-secondary mb-3">← Retour à l'espace admin</a>
 <?php if ($synchronise !== null): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p class="mb-0"><?= (int) $synchronise ?> commande(s) synchronisée(s) ✓</p>
     </div>
 <?php endif ?>
@@ -24,7 +26,7 @@ require __DIR__ . '/../morceaux/header.php'; ?>
     </form>
 </div>
 <?php if ($erreur): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <p class="mb-0"><?= htmlspecialchars($erreur) ?></p>
     </div>
 <?php endif ?>
@@ -63,7 +65,7 @@ require __DIR__ . '/../morceaux/header.php'; ?>
             <input type="date" id="fin" name="fin" class="form-control" value="<?= htmlspecialchars($dateFin ?? '') ?>">
         </div>
         <div class="col-md-2">
-            <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+            <button type="submit" class="btn btn-vite w-100">Filtrer</button>
             <a href="/admin/statistiques" class="btn btn-outline-secondary mb-3">Réinitialiser</a>
         </div>
     </form>

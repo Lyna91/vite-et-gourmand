@@ -3,9 +3,11 @@
 /** @var array $employes */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Créer un compte employé</h1>
+</div>
 <?php if (!empty($erreurs)): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <?php foreach ($erreurs as $erreur): ?>
             <p class="mb-0"><?= htmlspecialchars($erreur) ?></p>
         <?php endforeach ?>
@@ -36,7 +38,7 @@ require __DIR__ . '/../morceaux/header.php'; ?>
         <label for="confirmation" class="form-label">Confirmez votre mot de passe</label>
         <input type="password" id="confirmation" name="confirmation" class="form-control" required>
 
-        <button type="submit" class="btn btn-primary">Créer mon compte</button>
+        <button type="submit" class="btn btn-vite">Créer mon compte</button>
         <a href="/admin/employes" class="btn btn-outline-secondary">Annuler</a>
 </form>
 <?php require __DIR__ . '/../morceaux/footer.php'; ?>

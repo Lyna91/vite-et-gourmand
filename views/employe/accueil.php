@@ -6,20 +6,21 @@
 /** @var bool $erreur */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
-
+<div class="bandeau-titre rounded">
 <h1>Espace employé</h1>
+</div>
 <a href="../employe/avis">Avis à valider</a>
 <a href="../employe/menus">Gérer les menus</a>
 <a href="../employe/plats">Gérer les plats</a>
 <a href="../employe/horaires">Gérer les horaires</a>
 <?php if ($statutModifie): ?>
-    <div class="alert alert-success">Le statut de la commande a bien été mis à jour.</div>
+    <div class="alert alert-success" role="status">Le statut de la commande a bien été mis à jour.</div>
 <?php endif; ?>
 <?php if ($annulee): ?>
-    <div class="alert alert-success">La commande a bien été annulée.</div>
+    <div class="alert alert-success" role="status">La commande a bien été annulée.</div>
 <?php endif; ?>
 <?php if ($erreur): ?>
-    <div class="alert alert-danger">Ce statut n'est pas autorisé.</div>
+    <div class="alert alert-danger" role="alert">Ce statut n'est pas autorisé.</div>
 <?php endif; ?>
 <div class="row mb-3">
     <div class="col-md-6">
@@ -80,7 +81,7 @@ require __DIR__ . '/../morceaux/header.php'; ?>
                                     <option value="en attente du retour de matériel">En attente du retour de matériel</option>
                                     <option value="terminée">Terminée</option>
                                 </select>
-                                <button type="submit" class="btn btn-sm btn-primary">OK</button>
+                                <button type="submit" class="btn btn-sm btn-vite">OK</button>
                             </form>
                             <a href="/employe/annuler?id=<?= $commande['id_commande'] ?>" class="btn btn-sm btn-outline-danger mt-1">Annuler</a>
                         <?php else: ?>

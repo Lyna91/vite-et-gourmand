@@ -5,9 +5,11 @@
 /** @var string $erreur */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Créer un menu</h1>
+</div>
 <?php if ($erreur): ?>
-    <div class="alert alert-danger"><?= htmlspecialchars($erreur) ?></div>
+    <div class="alert alert-danger" role="alert"><?= htmlspecialchars($erreur) ?></div>
 <?php endif ?>
 <form method="post" action="/employe/menus/creer">
     <input type="hidden" name="csrf" value="<?= $csrf ?>">
@@ -53,7 +55,7 @@ require __DIR__ . '/../morceaux/header.php'; ?>
             <?php endforeach; ?>
         </select>
     </div>
-    <button type="submit" class="btn btn-primary">Créer le menu</button>
+    <button type="submit" class="btn btn-vite">Créer le menu</button>
     <a href="/employe/menus" class="btn btn-outline-secondary">Annuler</a>
 </form>
 

@@ -6,21 +6,23 @@
 /** @var bool $supprime */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Gérer les plats</h1>
+</div>
 <a href="/employe" class="btn btn-outline-secondary mb-3">← Retour à l'espace employé</a>
-<a href="/employe/plats/creer" class="btn btn-primary mb-3">Créer un plat</a>
+<a href="/employe/plats/creer" class="btn btn-vite mb-3">Créer un plat</a>
 <?php if ($cree): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p>Plat créé ✓</p>
     </div>
 <?php endif ?>
 <?php if ($modifie): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p>Plat modifié ✓</p>
     </div>
 <?php endif ?>
 <?php if ($supprime): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p>Plat supprimé ✓</p>
     </div>
 <?php endif ?>

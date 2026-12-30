@@ -3,10 +3,11 @@
 /** @var array $commande */
 /** @var string $csrf */
 require __DIR__ . '/morceaux/header.php'; ?>
-
-<h1>Donner mon avis sur la commande <?= htmlspecialchars($commande['numero_commande']) ?></h1>
+<div class="bandeau-titre rounded">
+    <h1>Donner mon avis sur la commande <?= htmlspecialchars($commande['numero_commande']) ?></h1>
+</div>
 <?php if (!empty($erreurs)): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <ul class="mb-0">
             <?php foreach ($erreurs as $erreur): ?>
                 <li><?= htmlspecialchars($erreur) ?></li>
@@ -30,7 +31,7 @@ require __DIR__ . '/morceaux/header.php'; ?>
     </select>
     <label for="commentaire" class="form-label">Commentaire</label>
     <textarea id="commentaire" name="commentaire" class="form-control" rows="4" required><?= htmlspecialchars($_POST['commentaire'] ?? '') ?></textarea>
-    <button type="submit" class="btn btn-primary">Envoyer mon avis</button>
+    <button type="submit" class="btn btn-vite">Envoyer mon avis</button>
 
 </form>
 

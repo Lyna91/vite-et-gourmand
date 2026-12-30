@@ -5,15 +5,17 @@
 /** @var Horaire[] $horaires */
 /** @var string $csrf */
 require __DIR__ . '/../morceaux/header.php'; ?>
+<div class="bandeau-titre rounded">
 <h1>Gérer les horaires</h1>
+</div>
 <a href="/employe" class="btn btn-outline-secondary mb-3">← Retour à l'espace employé</a>
 <?php if ($modifie): ?>
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status">
         <p>Horaires modifiés ✓</p>
     </div>
 <?php endif ?>
 <?php if ($erreur): ?>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
         <p>Une erreur est survenue.</p>
     </div>
 <?php endif ?>
@@ -37,7 +39,7 @@ require __DIR__ . '/../morceaux/header.php'; ?>
                                 value="<?= substr($horaire->getHeureOuverture() ?? '', 0, 5) ?>">
                             <input type="time" name="fermeture" class="form-control form-control-sm"
                                 value="<?= substr($horaire->getHeureFermeture() ?? '', 0, 5) ?>">
-                            <button type="submit" class="btn btn-sm btn-primary">Enregistrer</button>
+                            <button type="submit" class="btn btn-sm btn-vite">Enregistrer</button>
                         </form>
                     </td>
                 </tr>

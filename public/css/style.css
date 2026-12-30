@@ -4,6 +4,7 @@
        --noir: #0A0908;
        --bleu-gris: #22333B;
        --jaune: #E0BF53;
+       --bordeaux-60: rgba(74, 8, 24, 0.6);
    }
 
    body {
@@ -23,3 +24,91 @@
      header a, footer a {
       color: var(--jaune);
   }
+
+  iframe {
+    border: 1px solid black;
+  }
+
+  .bandeau-accueil {
+    background-image: linear-gradient(rgba(234, 224, 213, 0.6), rgba(234, 224, 213, 0.6)),
+                      url("/images/accueil.webp");
+    background-size: cover;
+    background-position: center;
+    color: var(--noir);
+}
+
+.bandeau-accueil .lead {
+    font-weight: 700;
+}
+
+.btn-vite {
+    background-color: var(--bordeaux);
+    color: var(--beige);
+}
+
+.btn-vite:hover {
+    background-color: var(--bleu-gris);
+    color: var(--beige);
+}
+
+.bandeau-titre {
+    background-color: var(--bordeaux-60);
+    color: var(--noir);
+    padding: 1.5rem 1rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-label {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.badge-jaune {
+    background-color: var(--jaune);
+    color: var(--noir);
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.bloc-infos {
+    background-color: var(--bleu-gris);
+    color: var(--beige);
+}
+
+.conditions {
+    color: var(--jaune);
+    font-style: italic;
+}
+
+.btn-jaune {
+    background-color: var(--jaune);
+    color: var(--noir);
+    font-weight: 700;
+}
+
+.btn-jaune:hover {
+    background-color: var(--beige);
+    color: var(--noir);
+}
+
+.prix-menu {
+    color: var(--jaune);
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.lien-retour {
+    color: var(--bleu-gris);
+    font-weight: 700;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 3rem;
+    height: 3rem;
+    background-color: rgba(10, 9, 8, 0.6);
+    border-radius: 130%;
+    background-size: 60%;
+}
